@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOD AI - Next-Gen Intelligent Assistant</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background glowing orbs -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Auth Container Overlay -->
+    <div id="auth-overlay" class="overlay active">
+        <div class="auth-card glassmorphism">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></span>
+                    <span class="logo-text">MOD <span class="accent-text">AI</span></span>
+                </div>
+                <h2 id="auth-title">Welcome back</h2>
+                <p id="auth-subtitle">Sign in to access your intelligence dashboard</p>
+            </div>
+            
+            <form id="auth-form">
+                <div class="input-group">
+                    <label for="auth-email">Email Address</label>
+                    <input type="email" id="auth-email" required placeholder="name@domain.com">
+                </div>
+                <div class="input-group">
+                    <label for="auth-password">Password</label>
+                    <input type="password" id="auth-password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">
+                    <span>Sign In</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p id="auth-toggle-text">Don't have an account? <a href="#" id="auth-toggle-link">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container (Initially Hidden until Authenticated) -->
+    <div id="app-container" class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glassmorphism">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-brain-circuit"></i></span>
+                    <span class="logo-text">MOD <span class="accent-text">AI</span></span>
+                </div>
+                <button id="new-chat-btn" class="btn btn-icon-text">
+                    <i class="fa-solid fa-plus"></i> <span>New Chat</span>
+                </button>
+            </div>
+
+            <!-- Search Chat History -->
+            <div class="sidebar-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-chats" placeholder="Search conversations...">
+            </div>
+
+            <!-- Conversation History List -->
+            <div class="chat-history-list" id="chat-list">
+                <!-- Dynamically populated -->
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <button id="admin-panel-btn" class="btn btn-sidebar btn-admin hidden">
+                    <i class="fa-solid fa-chart-line"></i> <span>Admin Panel</span>
+                </button>
+                <button id="settings-btn" class="btn btn-sidebar">
+                    <i class="fa-solid fa-sliders"></i> <span>Preferences</span>
+                </button>
+                <div class="user-profile-menu">
+                    <div class="user-avatar" id="user-avatar-text">U</div>
+                    <div class="user-details">
+                        <span class="user-email" id="user-email-display">user@domain.com</span>
+                    </div>
+                    <button id="logout-btn" title="Logout"><i class="fa-solid fa-power-off"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Workspace -->
+        <main class="chat-workspace">
+            <header class="chat-header glassmorphism">
+                <div class="header-left">
+                    <button id="toggle-sidebar" class="btn btn-icon"><i class="fa-solid fa-bars-staggered"></i></button>
+                    <h2 id="current-chat-title">New Conversation</h2>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Chat Mode Dropdown -->
+                    <div class="mode-selector">
+                        <i class="fa-solid fa-microchip"></i>
+                        <select id="chat-mode-select">
+                            <option value="general">General Assistant</option>
+                            <option value="reasoning">Reasoning Mode (DeepSeek R1)</option>
+                            <option value="coding">Coding Mode (Qwen Coder)</option>
+                            <option value="study">Study Mode (Academic Tutor)</option>
+                            <option value="creative">Creative Mode (Creative Writer)</option>
+                            <option value="research">Research Mode (Deep Search)</option>
+                        </select>
+                    </div>
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="btn btn-icon"><i class="fa-solid fa-moon"></i></button>
+                </div>
+            </header>
+
+            <!-- Conversation Feed -->
+            <div class="chat-feed" id="chat-feed">
+                <!-- Welcome Screen / Placeholder -->
+                <div class="welcome-screen" id="welcome-screen">
+                    <div class="welcome-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h1>What can I help you build today?</h1>
+                    <p>Select a specialized intelligence mode above and upload files, code, or ask search questions.</p>
+                    
+                    <div class="welcome-grid">
+                        <div class="welcome-card" onclick="selectMode('reasoning')">
+                            <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3>Deep Reasoning</h3>
+                            <p>Generates detailed logical thinking paths step-by-step.</p>
+                        </div>
+                        <div class="welcome-card" onclick="selectMode('coding')">
+                            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3>Coding Expert</h3>
+                            <p>Refactors, debugs, optimizes, and writes clean code.</p>
+                        </div>
+                        <div class="welcome-card" onclick="selectMode('research')">
+                            <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                            <h3>Deep Research</h3>
+                            <p>Surfs the live internet, scraping references and citations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drag & Drop Overlay -->
+            <div id="drag-drop-zone" class="drag-drop-zone">
+                <div class="zone-content">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drop your file here to upload</h3>
+                    <p>Supports PDF, DOCX, CSV, Excel, Images, ZIP & Markdown</p>
+                </div>
+            </div>
+
+            <!-- Chat Inputs Area -->
+            <footer class="chat-input-area glassmorphism">
+                <div class="uploaded-files-preview" id="files-preview-container">
+                    <!-- Uploaded files display before submitting -->
+                </div>
+                
+                <div class="input-row">
+                    <!-- File upload button -->
+                    <button id="file-upload-trigger" class="btn btn-icon btn-secondary" title="Upload Document/Image">
+                        <i class="fa-solid fa-paperclip"></i>
+                        <input type="file" id="file-input" multiple style="display: none;">
+                    </button>
+
+                    <!-- Text area -->
+                    <textarea id="chat-textarea" placeholder="Send a message, paste code, or drop documents..." rows="1"></textarea>
+                    
+                    <!-- Audio STT button -->
+                    <button id="voice-record-btn" class="btn btn-icon btn-secondary" title="Speech to text">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+
+                    <!-- Submit message button -->
+                    <button id="send-msg-btn" class="btn btn-icon btn-primary" title="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="input-footer-text">
+                    MOD AI can make mistakes. Verify critical code, facts, and equations.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Preferences / Settings Modal -->
+    <div id="settings-modal" class="modal overlay">
+        <div class="modal-card glassmorphism">
+            <div class="modal-header">
+                <h2>Preferences & Settings</h2>
+                <button class="btn btn-icon close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="settings-default-model">Default AI Model</label>
+                    <select id="settings-default-model">
+                        <option value="llama-3">Llama 3 (Fast, General-purpose)</option>
+                        <option value="deepseek-r1">DeepSeek R1 (Reasoning, Logical)</option>
+                        <option value="qwen-coder">Qwen Coder (Programming specialist)</option>
+                        <option value="mistral">Mistral (Nuanced generalist)</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label for="settings-voice-output">Voice Output Synth (TTS)</label>
+                    <div class="toggle-switch">
+                        <input type="checkbox" id="settings-voice-output">
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <label for="settings-system-prompt">Custom Instructions (System Prompt)</label>
+                    <textarea id="settings-system-prompt" rows="4" placeholder="E.g. 'Answer concisely', 'Always write responses in Spanish'"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-modal">Cancel</button>
+                <button id="save-settings-btn" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="modal overlay">
+        <div class="modal-card modal-card-large glassmorphism">
+            <div class="modal-header">
+                <h2>Admin Control Center</h2>
+                <button class="btn btn-icon close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="modal-body admin-layout">
+                <!-- Navigation Sidebar inside Admin -->
+                <div class="admin-nav">
+                    <button class="btn btn-admin-tab active" data-tab="admin-health-tab">
+                        <i class="fa-solid fa-server"></i> System Health
+                    </button>
+                    <button class="btn btn-admin-tab" data-tab="admin-users-tab">
+                        <i class="fa-solid fa-users"></i> User Management
+                    </button>
+                    <button class="btn btn-admin-tab" data-tab="admin-metrics-tab">
+                        <i class="fa-solid fa-chart-simple"></i> Usage Metrics
+                    </button>
+                    <button class="btn btn-admin-tab" data-tab="admin-logs-tab">
+                        <i class="fa-solid fa-list-check"></i> Audit Logs
+                    </button>
+                </div>
+                
+                <!-- Content Viewports -->
+                <div class="admin-content">
+                    <!-- Server Health Tab -->
+                    <div id="admin-health-tab" class="admin-tab-content active">
+                        <h3>System Status Summary</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card glassmorphism">
+                                <h4>Server Uptime</h4>
+                                <p id="health-uptime">0.0s</p>
+                            </div>
+                            <div class="metric-card glassmorphism">
+                                <h4>CPU Load</h4>
+                                <p id="health-cpu">0.0%</p>
+                            </div>
+                            <div class="metric-card glassmorphism">
+                                <h4>Memory Usage</h4>
+                                <p id="health-memory">0.0%</p>
+                            </div>
+                            <div class="metric-card glassmorphism">
+                                <h4>Disk Space Free</h4>
+                                <p id="health-disk">0.0 GB</p>
+                            </div>
+                        </div>
+                        <h4 style="margin-top: 20px;">API Cost & Token Statistics</h4>
+                        <div class="metrics-grid">
+                            <div class="metric-card glassmorphism">
+                                <h4>Total Prompt Tokens</h4>
+                                <p id="metric-prompt-tokens">0</p>
+                            </div>
+                            <div class="metric-card glassmorphism">
+                                <h4>Total Completion Tokens</h4>
+                                <p id="metric-comp-tokens">0</p>
+                            </div>
+                            <div class="metric-card glassmorphism">
+                                <h4>Estimated API Cost</h4>
+                                <p id="metric-est-cost">$0.0000</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Users Tab -->
+                    <div id="admin-users-tab" class="admin-tab-content">
+                        <h3>User Directory</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-list">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Metrics Tab -->
+                    <div id="admin-metrics-tab" class="admin-tab-content">
+                        <h3>Live Endpoint Requests</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Timestamp</th>
+                                        <th>Endpoint</th>
+                                        <th>Model</th>
+                                        <th>Prompt Tokens</th>
+                                        <th>Completion Tokens</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-metrics-list">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Audit Logs Tab -->
+                    <div id="admin-logs-tab" class="admin-tab-content">
+                        <h3>Security Audit Logs</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>User</th>
+                                        <th>Action</th>
+                                        <th>Details</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-logs-list">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

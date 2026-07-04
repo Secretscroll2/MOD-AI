@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: mod_ai_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres_password_for_mod_ai_2026
+      POSTGRES_DB: mod_ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    container_name: mod_ai_redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mod_ai_backend
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres_password_for_mod_ai_2026@db:5432/mod_ai
+      - REDIS_URL=redis://redis:6379/0
+      - SECRET_KEY=prod-jwt-secret-session-key-override-setting-2026
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - SERPER_API_KEY=${SERPER_API_KEY}
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - uploads_volume:/app/uploads
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+
+  frontend:
+    image: nginx:1.25-alpine
+    container_name: mod_ai_frontend
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  uploads_volume:
